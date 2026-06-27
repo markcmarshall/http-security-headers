@@ -1,0 +1,18 @@
+# HTTP Security Headers — Apache
+# Requires mod_headers. Enable with: a2enmod headers
+# Adjust Content-Security-Policy connect-src and script-src for your actual origins.
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Permitted-Cross-Domain-Policies "none"
+    Header always set X-DNS-Prefetch-Control "off"
+    Header always set X-XSS-Protection "0"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Embedder-Policy "credentialless"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), gamepad=(), midi=(), xr-spatial-tracking=(), magnetometer=(), gyroscope=(), accelerometer=(), idle-detection=(), display-capture=(), interest-cohort=()"
+    Header always set Content-Security-Policy "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
